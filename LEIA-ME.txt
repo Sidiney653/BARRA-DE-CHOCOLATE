@@ -1,0 +1,8 @@
+Barra Nobre | Ajuste de rastreamento
+Prepare este index.html para substituir somente o index.html da versão de dois planos. Não mova os outros arquivos.
+
+A alteração elimina o Pixel instalado diretamente no HTML e o observador local de ViewContent que dependia de lpTrack. Os dois scripts de UTMify (integração de eventos e parâmetros UTM), os preços, o conteúdo e os links de checkout continuam iguais.
+
+Antes de substituir em produção, confira no painel UTMify se a integração deste site envia eventos ao Pixel Meta 1142118208534160. Teste em uma prévia: um PageView na abertura e um ViewContent depois de rolar ou aguardar cerca de 8 segundos, sem clicar em checkout. Se algum evento desaparecer ou continuar duplicado, não publique o arquivo em produção; confira as duas origens e os IDs no Gerenciador de Eventos. Disparos provenientes de uma configuração externa ao HTML não foram alterados.
+
+Não publicado. Preserve a versão anterior para reverter.
