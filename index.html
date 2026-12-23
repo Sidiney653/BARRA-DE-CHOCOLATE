@@ -30,7 +30,7 @@
 <meta name="theme-color" content="#0D0907">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" as="image" type="image/webp" href="img_mk_hero-bundle.webp">
 <style>
 /* Barra Nobre · CHOCOLATERÍA DE LUJO EUROPEA (piloto producto/piloto-lujo/ APROBADO 27/09, fuente A).
@@ -724,9 +724,8 @@ strong { font-weight: 500; color: var(--crema) }
       if (v.getAttribute('data-on')) return;
       var base = matchMedia('(min-width: ' + v.getAttribute('data-bp') + 'px)').matches ? v.getAttribute('data-d') : v.getAttribute('data-m');
       v.poster = base + '.webp';
-      [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(function (f) {
-        var s = document.createElement('source'); s.src = base + '.' + f[0]; s.type = f[1]; v.appendChild(s);
-      });
+      var f = v.canPlayType('video/webm') ? ['webm', 'video/webm'] : ['mp4', 'video/mp4'];
+      var s = document.createElement('source'); s.src = base + '.' + f[0]; s.type = f[1]; v.appendChild(s);
       v.setAttribute('data-on', '1');
       v.load();
     }
