@@ -797,5 +797,27 @@ strong { font-weight: 500; color: var(--crema) }
   .llevas__foto img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover }
 }
 </style>
+<style>
+/* Mobile estreito: nada cortado nas laterais */
+@media (max-width: 560px) {
+  html, body { overflow-x: clip; max-width: 100% }
+  .wrap, .cab, .carta, .tapas, .oferta__grid { padding-left: 16px; padding-right: 16px }
+  .hero__txt { padding-left: 16px; padding-right: 16px; max-width: 100% }
+  .hero h1 { font-size: clamp(30px, 9vw, 38px); overflow-wrap: break-word }
+  .h2 { font-size: clamp(27px, 8vw, 34px); overflow-wrap: break-word }
+  .bajada, .lead { font-size: 16px; max-width: 100% }
+  .hero__arte img { width: 100%; height: min(78vw, 700px); object-fit: cover; object-position: 50% 100% }
+  .hero__cifras { margin: 0 16px }
+  .hero__cifras b { font-size: 24px }
+  .hero__cifras span { font-size: 8.5px; letter-spacing: .14em }
+  .micro { white-space: normal }
+  .cta { max-width: 100%; padding-left: 14px; padding-right: 14px; white-space: normal; letter-spacing: .08em }
+  .dolor .dolor__it p { left: 16px; right: 16px; font-size: 20px }
+  .benef__txt h3 { font-size: 21px }
+  .bn-plan h3 { font-size: clamp(27px, 8vw, 34px) }
+  .bn-plan__price { font-size: clamp(38px, 11vw, 48px) }
+  img, picture, video { max-width: 100% }
+}
+</style>
 </body>
 </html>
