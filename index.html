@@ -542,7 +542,7 @@ strong { font-weight: 500; color: var(--crema) }
     .bn-includes__list, .bn-purchase { grid-template-columns: minmax(0,1fr) }
     .bn-includes__list { row-gap: 2px }
   }
-  #plan-completo { position: relative; scroll-margin-top: 16px }
+  #plan-completo { position: relative; scroll-margin-top: 16px } #plan-completo-media { scroll-margin-top: 56px }
   #comparar-planes { position: absolute; top: -10px; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); scroll-margin-top: calc(100vh - 144px); scroll-margin-top: calc(100dvh - clamp(129px,17dvh,156px)) }
   @media (max-width: 540px) {
     #plan-completo .bn-plan__body { grid-row: 1 }
@@ -612,7 +612,7 @@ strong { font-weight: 500; color: var(--crema) }
   <div class="bn-planos" aria-label="Planes de Barra Nobre">
     <article class="bn-plan bn-plan--completo" id="plan-completo" aria-labelledby="bn-completo">
       <span id="comparar-planes" tabindex="-1">Plan Completo</span>
-      <div class="bn-plan__media"><img src="img_mk_bundle-completo-800.webp" alt="Recetario Barra Nobre y sus siete bonos" width="800" height="600" loading="lazy" decoding="async"></div>
+      <div class="bn-plan__media" id="plan-completo-media"><img src="img_mk_bundle-completo-800.webp" alt="Recetario Barra Nobre y sus siete bonos" width="800" height="600" loading="lazy" decoding="async"></div>
       <div class="bn-plan__body">
         <p class="bn-plan__pill">Recetario + 7 bonos</p>
         <h3 id="bn-completo">Plan Completo</h3>
@@ -680,7 +680,7 @@ strong { font-weight: 500; color: var(--crema) }
   <p class="fija__cd">Barra Nobre · Plan Completo</p>
   <div class="fija__in">
     <div class="fija__p"><span>US$ 9</span></div>
-    <a class="cta" href="#plan-completo" tabindex="-1">Ver el plan</a>
+    <a class="cta" href="#plan-completo-media" tabindex="-1">Ver el plan</a>
   </div>
 </div>
 
