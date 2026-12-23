@@ -542,7 +542,7 @@ strong { font-weight: 500; color: var(--crema) }
     .bn-includes__list, .bn-purchase { grid-template-columns: minmax(0,1fr) }
     .bn-includes__list { row-gap: 2px }
   }
-  #plan-completo { position: relative }
+  #plan-completo { position: relative; scroll-margin-top: 16px }
   #comparar-planes { position: absolute; top: -10px; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); scroll-margin-top: calc(100vh - 144px); scroll-margin-top: calc(100dvh - clamp(129px,17dvh,156px)) }
   @media (max-width: 540px) {
     #plan-completo .bn-plan__body { grid-row: 1 }
@@ -664,7 +664,7 @@ strong { font-weight: 500; color: var(--crema) }
     <h2 class="h2"><span>Imagina tu primera caja</span> <span class="oro">hecha con tus propias&nbsp;manos.</span></h2>
     <p class="cd cd--cierre">Para regalar, celebrar o comenzar tu propio catálogo. Descubre todo lo que puedes crear con Barra Nobre.</p>
     <p class="ks-final-price" style="font-size:clamp(34px,7vw,56px)">US$ 9</p>
-    <a class="cta" href="#comparar-planes">Ver el plan</a>
+    <a class="cta" href="#plan-completo">Ver el plan</a>
   </div>
 </section>
 <footer class="pie">
@@ -680,7 +680,7 @@ strong { font-weight: 500; color: var(--crema) }
   <p class="fija__cd">Barra Nobre · Plan Completo</p>
   <div class="fija__in">
     <div class="fija__p"><span>US$ 9</span></div>
-    <a class="cta" href="#comparar-planes" tabindex="-1">Ver el plan</a>
+    <a class="cta" href="#plan-completo" tabindex="-1">Ver el plan</a>
   </div>
 </div>
 
