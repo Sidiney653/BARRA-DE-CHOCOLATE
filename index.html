@@ -819,5 +819,11 @@ strong { font-weight: 500; color: var(--crema) }
   img, picture, video { max-width: 100% }
 }
 </style>
+<style>
+/* Botões dos cards de plano pulsando */
+@keyframes bn-pulsa { 0%,100% { transform: scale(1) } 50% { transform: scale(1.045) } }
+.bn-plan .cta[data-bn-plan] { animation: bn-pulsa 1.6s ease-in-out infinite; will-change: transform }
+@media (prefers-reduced-motion: reduce) { .bn-plan .cta[data-bn-plan] { animation: none } }
+</style>
 </body>
 </html>
