@@ -825,5 +825,10 @@ strong { font-weight: 500; color: var(--crema) }
 .bn-plan .cta[data-bn-plan] { animation: bn-pulsa 1.6s ease-in-out infinite; will-change: transform }
 @media (prefers-reduced-motion: reduce) { .bn-plan .cta[data-bn-plan] { animation: none } }
 </style>
+<style>
+/* Botão do Plano Completo na mesma cor do Plano Básico */
+.bn-plan--completo .cta[data-bn-plan] { background: var(--frambuesa); color: #fff; border-color: var(--frambuesa) }
+.bn-plan--completo .cta[data-bn-plan]:hover { background: var(--frambuesa-h); border-color: var(--frambuesa-h) }
+</style>
 </body>
 </html>
