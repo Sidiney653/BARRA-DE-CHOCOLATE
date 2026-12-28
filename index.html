@@ -596,7 +596,7 @@ strong { font-weight: 500; color: var(--crema) }
 </section>
 <section class="recibes" aria-label="Qué recibes">
   <header class="cab recibes__cab"><p class="kicker">Qué recibes</p><h2 class="h2"><span>Mira cómo es</span> <span class="oro">por dentro.</span></h2></header>
-  <div class="recibes__carrossel" aria-label="Páginas reales del recetario"><div class="recibes__trilho"><img src="img_pdf_p10-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página interna real del recetario Barra Nobre: receta Pistacho con rosa"><img src="img_pdf_p5-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página interna real del recetario Barra Nobre"><img src="img_pdf_p20-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página interna real del recetario Barra Nobre"><img src="img_pdf_p30-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página interna real del recetario Barra Nobre"><img src="img_pdf_p10-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página interna real del recetario Barra Nobre: receta Pistacho con rosa"><img src="img_pdf_p5-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página interna real del recetario Barra Nobre"><img src="img_pdf_p20-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página interna real del recetario Barra Nobre"><img src="img_pdf_p30-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página interna real del recetario Barra Nobre"></div></div>
+  <div class="recibes__carrossel" aria-label="Páginas de recetas del recetario"><div class="recibes__trilho"><img src="img_pdf_p10-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página de receta del recetario Barra Nobre: Pistacho con rosa"><img src="img_pdf_p30-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página de receta del recetario Barra Nobre: Caramelo con maní"><img src="img_pdf_p6-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página de receta del recetario Barra Nobre: Avellana y cacao crujiente"><img src="img_pdf_p11-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página de receta del recetario Barra Nobre: Pistacho y fresa"><img src="img_pdf_p20-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página de receta del recetario Barra Nobre: Mandarina y avellana"><img src="img_pdf_p52-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página de receta del recetario Barra Nobre: Fresa con vainilla y arroz"><img src="img_pdf_p10-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="" aria-hidden="true"></div></div>
   <div class="recibes__txt">
     <ul>
       <li><b>Recetario en PDF</b> · 56 páginas, 48 recetas paso a paso</li>
@@ -963,5 +963,75 @@ strong { font-weight: 500; color: var(--crema) }
 .recibes__cab{grid-column:1/-1;padding:0}
 .recibes__cab .h2{margin-top:10px}
 </style>
+
+<style>
+/* v13 (27/12, ordem do Sidiney): carrossel de verdade, pagina por pagina deslizando, foco nas receitas */
+.recibes__carrossel{overflow:hidden;width:min(86vw,340px);margin:0 auto;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.45);background:#fff}
+.recibes__trilho{position:static;display:flex;width:700%;aspect-ratio:auto;animation:recibes-desliza 24s ease-in-out infinite;will-change:transform}
+.recibes .recibes__trilho img{position:static;flex:0 0 calc(100%/7);width:calc(100%/7);height:auto;object-fit:contain;opacity:1;animation:none;background:#fff;margin:0;border-radius:0}
+.recibes .recibes__trilho img:nth-child(n+5){display:block}
+@keyframes recibes-desliza{0.000%{transform:translateX(-0.0000%)}12.500%{transform:translateX(-0.0000%)}16.667%{transform:translateX(-14.2857%)}16.667%{transform:translateX(-14.2857%)}29.167%{transform:translateX(-14.2857%)}33.333%{transform:translateX(-28.5714%)}33.333%{transform:translateX(-28.5714%)}45.833%{transform:translateX(-28.5714%)}50.000%{transform:translateX(-42.8571%)}50.000%{transform:translateX(-42.8571%)}62.500%{transform:translateX(-42.8571%)}66.667%{transform:translateX(-57.1429%)}66.667%{transform:translateX(-57.1429%)}79.167%{transform:translateX(-57.1429%)}83.333%{transform:translateX(-71.4286%)}83.333%{transform:translateX(-71.4286%)}95.833%{transform:translateX(-71.4286%)}100.000%{transform:translateX(-85.7143%)}}
+@media (prefers-reduced-motion: reduce){.recibes__trilho{animation:none}}
+</style>
+
+<style>
+/* v13b (27/12, ordem do Sidiney): carrossel automatico rapido, para ao arrastar o dedo */
+.recibes__carrossel{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.recibes__carrossel.arrastando{cursor:grabbing}
+.recibes__trilho{animation:none;transition:transform .55s ease}
+.recibes__trilho.sem-transicao{transition:none}
+.recibes .recibes__trilho img{-webkit-user-drag:none;pointer-events:none}
+</style>
+<script>
+(function(){
+  var box=document.querySelector('.recibes__carrossel');
+  if(!box) return;
+  var trilho=box.querySelector('.recibes__trilho');
+  var total=6, idx=0, auto=null, retomar=null;
+  var arrastando=false, startX=0, basePx=0;
+  function largura(){return box.clientWidth;}
+  function mostrar(animar){
+    trilho.classList.toggle('sem-transicao',!animar);
+    trilho.style.transform='translateX('+(-idx*largura())+'px)';
+    if(!animar){void trilho.offsetWidth;trilho.classList.remove('sem-transicao');}
+  }
+  function avancar(){
+    idx++;
+    mostrar(true);
+    if(idx>=total){setTimeout(function(){idx=0;mostrar(false);},580);}
+  }
+  function pararAuto(){if(auto){clearInterval(auto);auto=null;}}
+  function iniciarAuto(){pararAuto();auto=setInterval(avancar,2200);}
+  function agendarRetomada(){clearTimeout(retomar);retomar=setTimeout(iniciarAuto,4000);}
+  box.addEventListener('pointerdown',function(e){
+    arrastando=true;startX=e.clientX;basePx=-idx*largura();
+    pararAuto();clearTimeout(retomar);
+    trilho.classList.add('sem-transicao');box.classList.add('arrastando');
+    try{box.setPointerCapture(e.pointerId);}catch(_){}
+  });
+  box.addEventListener('pointermove',function(e){
+    if(!arrastando) return;
+    var dx=e.clientX-startX;
+    var min=-(total)*largura(), max=0;
+    var px=Math.max(min,Math.min(max,basePx+dx));
+    trilho.style.transform='translateX('+px+'px)';
+  });
+  function soltar(e){
+    if(!arrastando) return;
+    arrastando=false;box.classList.remove('arrastando');
+    var dx=(e.clientX||startX)-startX;
+    if(dx<-40) idx=Math.min(total,idx+1);
+    else if(dx>40) idx=Math.max(0,idx-1);
+    mostrar(true);
+    if(idx>=total){setTimeout(function(){idx=0;mostrar(false);},580);}
+    agendarRetomada();
+  }
+  box.addEventListener('pointerup',soltar);
+  box.addEventListener('pointercancel',soltar);
+  addEventListener('resize',function(){mostrar(false);});
+  mostrar(false);
+  iniciarAuto();
+})();
+</script>
 </body>
 </html>
