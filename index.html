@@ -982,6 +982,52 @@ strong { font-weight: 500; color: var(--crema) }
 .recibes__trilho.sem-transicao{transition:none}
 .recibes .recibes__trilho img{-webkit-user-drag:none;pointer-events:none}
 </style>
+<style>
+/* v14 (27/12, ordem do Sidiney): imagens no DESKTOP - hero equilibrada, bundle inteiro sem corte,
+   faixa de numeros sem sobrepor, carrossel legivel, nenhuma imagem esticada/espremida/cortada.
+   Somente min-width:900px - o mobile aprovado fica intocado. */
+@media (min-width:900px){
+  /* HERO: texto de um lado, bundle inteiro do outro, numeros em faixa propria embaixo */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"txt arte" "cifras cifras";
+    align-items:center;column-gap:56px;min-height:0;padding:48px max(40px,calc((100vw - 1240px)/2 + 20px)) 0;text-align:left}
+  .hero__txt{grid-area:txt;margin:0;padding:24px 0 48px;max-width:560px}
+  .hero h1{font-size:clamp(54px,4.6vw,68px)}
+  .hero__arte{grid-area:arte;position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:0;align-self:center}
+  .hero__arte picture{height:auto}
+  .hero__arte img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 100%;
+    border-radius:14px;border:1px solid rgba(194,154,91,.28);
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%);mask-image:linear-gradient(180deg,transparent 0,#000 10%)}
+  .hero__cifras{grid-area:cifras;position:relative;left:auto;right:auto;bottom:auto;margin:40px 0 0;
+    padding:22px 0 26px;justify-content:space-between;max-width:none}
+  .hero__cifras li{padding:0 24px}
+  .hero__cifras li:first-child{padding-left:0}
+  .hero__cifras li:last-child{padding-right:0}
+
+  /* CARROSSEL de receitas: pagina maior e legivel no desktop, pagina por pagina */
+  .recibes{grid-template-columns:minmax(0,470px) minmax(0,520px);gap:56px;padding:56px 40px}
+  .recibes__carrossel{width:min(100%,460px)}
+
+  /* BONOS: capas maiores, proporcionais */
+  .bonos__it img{width:96px;height:136px;object-fit:contain;background:rgba(13,9,7,.35)}
+
+  /* DOR: mesma imagem do mobile, inteira dentro da moldura, sem corte lateral */
+  .dolor__it img{aspect-ratio:1/1;object-fit:contain;background:var(--noche)}
+
+  /* FORMULA: proporcao natural das fotos (3/2) */
+  .paso__img img,.paso__img .clip picture img{aspect-ratio:3/2}
+
+  /* SABORES: ja na proporcao natural, so garante */
+  .carta img{aspect-ratio:3/2;object-fit:cover}
+
+  /* CARD: bundle inteiro, proporcional */
+  .bn-plan__media img{height:auto;aspect-ratio:4/3;object-fit:contain}
+
+  /* BANDA entre secoes e CIERRE: imagem inteira, sem o corte panoramico */
+  .banda-clip .clip img,.banda-clip .clip picture{width:min(100%,1080px);height:auto;aspect-ratio:auto;object-fit:contain;margin:0 auto}
+  .cierre__foto img{width:min(100%,560px);height:auto;aspect-ratio:auto;object-fit:contain;margin:0 auto}
+  .cierre__txt{margin-top:-24px}
+}
+</style>
 <script>
 (function(){
   var box=document.querySelector('.recibes__carrossel');
