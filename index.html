@@ -623,7 +623,7 @@ strong { font-weight: 500; color: var(--crema) }
 <div class="cta-meio"><a class="cta" href="#plan-completo-media">Ver el plan</a></div>
 <section class="crema faixa" aria-label="Para regalar o vender">
   <ul class="faixa__lista">
-    <li><b>Cajas para regalar y celebrar</b> · cumpleaños, Día de la Madre, Navidad y cualquier ocasión especial.</li>
+    <li><b>Cajas para regalar y celebrar</b> · cumpleaños, Día de la Madre y cualquier ocasión especial.</li>
     <li><b>Si quieres vender</b> · calculadora de costos y margen, y tu catálogo por WhatsApp con mensajes listos para adaptar.</li>
     <li><b>Sin equipos caros</b> · un molde, cobertura de repostería, frutos secos y cajas. Sin cocina profesional.</li>
   </ul>
@@ -669,7 +669,6 @@ strong { font-weight: 500; color: var(--crema) }
     </article>
   </div>
   <script src="barra-checkouts.js"></script>
-  <!--CD--><p class="cd cd--oferta" data-cd-caja><span data-cd="frase">Siempre hay una ocasión especial para regalar chocolate.</span> Empieza a explorar tus recetas y prepara tus propias cajas para sorprender.</p><!--/CD-->
   <div class="garantia">
     <svg class="sello" viewBox="0 0 120 120" role="img" aria-label="Garantía de 7 días">
   <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1"/>
@@ -789,24 +788,6 @@ strong { font-weight: 500; color: var(--crema) }
     if (quieto.addEventListener) quieto.addEventListener('change', cambio);
   })();
 </script>
-<script>(function(){var D={"pais":"_","tz":"America/Argentina/Buenos_Aires","margen":7,"fechas":[{"f":"2026-12-24","n":"Navidad","nota":"una ocasión especial para regalar chocolate"},{"f":"2027-02-14","n":"San Valentín","nota":"una de las fechas fuertes para regalar chocolate"},{"f":"2027-12-24","n":"Navidad","nota":"una ocasión especial para regalar chocolate"}]};var calcularCuenta=function calcularCuenta(d, ahoraMs) {
-  var hoy;
-  try {
-    // en-CA da AAAA-MM-DD: la fecha de HOY en la zona del país
-    hoy = new Intl.DateTimeFormat('en-CA', { timeZone: d.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ahoraMs));
-  } catch (e) {
-    var x = new Date(ahoraMs - 3 * 3600000);   // sin Intl: hora de Argentina (UTC-3)
-    hoy = x.toISOString().slice(0, 10);
-  }
-  var p = hoy.split('-');
-  var base = Date.UTC(+p[0], +p[1] - 1, +p[2]);
-  for (var i = 0; i < d.fechas.length; i++) {
-    var q = d.fechas[i].f.split('-');
-    var dias = Math.round((Date.UTC(+q[0], +q[1] - 1, +q[2]) - base) / 86400000);
-    if (dias >= d.margen) return { f: d.fechas[i].f, n: d.fechas[i].n, nota: d.fechas[i].nota, dias: dias };
-  }
-  return null;
-};function pintar(){try{var c=calcularCuenta(D,Date.now());var cajas=document.querySelectorAll("[data-cd-caja]");if(!c){for(var i=0;i<cajas.length;i++)cajas[i].hidden=true;return;}var t={frase:(c.dias===1?"Falta 1 día":"Faltan "+c.dias+" días")+" para "+c.n+", "+c.nota+"."};var els=document.querySelectorAll("[data-cd]");for(var j=0;j<els.length;j++){var k=els[j].getAttribute("data-cd");if(t[k]!=null&&els[j].textContent!==t[k])els[j].textContent=t[k];}}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",pintar);else pintar();setInterval(pintar,60000);})();</script>
 <style>
 @media (max-width: 899px) {
   .bn-plan:not(.bn-plan--completo) .bn-plan__media img { width: min(146px,100%); height: auto; aspect-ratio: 800 / 1321; object-fit: contain; margin: auto }
