@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" as="image" type="image/webp" href="img_mk_hero-bundle.webp">
+<link rel="preload" as="image" type="image/webp" href="img_mk_hero-bundle-800.svg" imagesrcset="img_mk_hero-bundle-800.svg 800w, img_mk_hero-bundle.webp 1400w" imagesizes="(min-width: 900px) 56vw, 100vw" fetchpriority="high">
 <style>
 /* Barra Nobre · CHOCOLATERÍA DE LUJO EUROPEA (piloto producto/piloto-lujo/ APROBADO 27/09, fuente A).
    Sobre la base oscura chocolate aprobada el 26/09. Modelo medido en producto/piloto-lujo/referencias.md:
@@ -513,6 +513,8 @@ strong { font-weight: 500; color: var(--crema) }
   .bn-plan__price { display: flex; align-items: baseline; gap: 7px; margin: 14px 0 0; font: 600 clamp(40px,7vw,57px)/.95 var(--disp) }
   .bn-plan__price small { font: 600 14px/1 var(--txt) }
   .bn-plan__pay { margin-top: 6px; font-size: 11px; color: var(--tinta-2) }
+  .bn-plan__antes { margin: 0 0 2px; font: 500 14px/1.3 var(--txt); color: var(--tinta-2) }
+  .bn-plan--completo .bn-plan__antes { color: #d9bfa5 }
   .bn-plan .cta { margin: 14px 0 0; min-width: 0; min-height: 48px; width: 100%; font-size: 13px; text-align: center }
   .bn-plan .cta[aria-disabled="true"] { pointer-events: none; cursor: default; box-shadow: none; background: #e8d5c2; color: #553829; border: 1px solid #b9987a; }
   .bn-plan--completo { background: linear-gradient(135deg,#321e16 0%,#24130d 62%,#381f17 100%); border-color: #a57242; color: #fff3e1; box-shadow: 0 14px 30px rgba(49,25,13,.2) }
@@ -558,54 +560,76 @@ strong { font-weight: 500; color: var(--crema) }
     .bn-plan { grid-template-columns: minmax(0,1fr); gap: 14px }
     .bn-plan__media img { width: 100%; max-width: 300px; height: min(33vw,165px); object-fit: contain; margin: auto }
   }
+
+/* v3 foco checkout (Clarity 27/12): dead clicks viram caminho, CTA nos pontos de desejo, carrossel recibes */
+.titulo-link{color:inherit;text-decoration:none;display:block}
+.hero__arte-link{display:block}
+.recibes__carrossel{overflow:hidden;width:100%;max-width:560px;margin:0 auto}
+.recibes__trilho{display:flex;gap:14px;width:max-content;animation:recibes-car 20s linear infinite}
+.recibes .recibes__trilho img{flex:none;width:min(46vw,240px);height:auto;border-radius:10px;margin:0}
+@keyframes recibes-car{to{transform:translateX(calc(-50% - 7px))}}
+.cta-meio{display:flex;justify-content:center;padding:26px 22px;background:var(--choco-800)}
+.cta-meio .cta{margin:0;width:100%;max-width:460px}
+.cta-meio--faq{background:transparent;padding-top:8px;padding-bottom:34px}
+@media (prefers-reduced-motion: reduce){.recibes__trilho{animation:none}}
 </style>
 </head>
 <body>
 <div class="franja" role="note" aria-label="Garantía de 7 días, descarga inmediata, pago único"><div class="franja__cinta" aria-hidden="true"><span><b>◆</b> Garantía de 7 días</span><span><b>◆</b> Descarga inmediata</span><span><b>◆</b> Pago único</span><span><b>◆</b> Garantía de 7 días</span><span><b>◆</b> Descarga inmediata</span><span><b>◆</b> Pago único</span></div></div>
 <section class="hero">
-  <div class="hero__vid"><div class="clip clip--hero" aria-hidden="true"><picture><source type="image/webp" srcset="vid_hero-d.webp" width="960" height="820"><img src="vid_hero-d.jpg" width="960" height="820" fetchpriority="high" alt=""></picture><video class="clip__v" autoplay muted loop playsinline preload="metadata" data-hero poster="vid_hero-d.webp" data-m="vid_hero-d" data-d="vid_hero-d" data-bp="900" tabindex="-1"></video></div></div>
+  <div class="hero__vid"><div class="clip clip--hero" aria-hidden="true"><picture><source type="image/webp" srcset="vid_hero-d.webp" width="960" height="820"><img src="vid_hero-d.jpg" width="960" height="820" alt=""></picture><video class="clip__v" autoplay muted loop playsinline preload="metadata" data-hero poster="vid_hero-d.webp" data-m="vid_hero-d" data-d="vid_hero-d" data-bp="900" tabindex="-1"></video></div></div>
   <div class="hero__txt">
     <p class="kicker">Chocolatería artesanal en casa</p>
-    <h1><span>Crea barras de chocolate irresistibles</span> <span class="oro">con tus propias&nbsp;manos.</span></h1>
+    <h1><a class="titulo-link" href="#plan-completo-media"><span>Crea barras de chocolate irresistibles</span> <span class="oro">con tus propias&nbsp;manos.</span></a></h1>
     <span class="orn" aria-hidden="true"></span>
-    <p class="bajada">Descubre 48 recetas con combinaciones increíbles de sabores, colores y texturas para regalar, sorprender o vender. Sin necesidad de templar el chocolate ni tener experiencia&nbsp;previa.</p>
+    <p class="bajada">48 recetas para regalar, sorprender o vender. Sin templar el chocolate y sin experiencia&nbsp;previa.</p>
+    <a class="cta hero__cta" href="#plan-completo-media">Ver el plan</a>
+    <p class="hero__micro">Descarga inmediata · Pago único · Garantía de 7 días</p>
   </div>
   <div class="hero__arte">
-    <picture><source type="image/webp" srcset="img_mk_hero-bundle.webp" width="1400" height="1867"><img src="img_mk_hero-bundle.jpg" width="1400" height="1867" fetchpriority="high" alt="El libro Barra Nobre y sus siete bonos, en una mesa de nogal con barras de chocolate"></picture>
+    <a class="hero__arte-link" href="#plan-completo-media" aria-label="Ver el plan completo"><picture><source type="image/webp" srcset="img_mk_hero-bundle-800.svg 800w, img_mk_hero-bundle.webp 1400w" sizes="(min-width: 900px) 56vw, 100vw" width="1400" height="1867"><img src="img_mk_hero-bundle.jpg" width="1400" height="1867" fetchpriority="high" alt="El libro Barra Nobre y sus siete bonos, en una mesa de nogal con barras de chocolate"></picture></a>
   </div>
   <ul class="hero__cifras" aria-label="El producto en números"><li><b>56</b><span>Páginas</span></li><li><b>48</b><span>Sabores</span></li><li><b>7</b><span>Bonos en Completo</span></li><li><b>9</b><span>Países</span></li></ul>
 </section>
-<section class="crema banda dolor">
+<section class="recibes" aria-label="Qué recibes">
+  <header class="cab recibes__cab"><p class="kicker">Qué recibes</p><h2 class="h2"><span>Mira cómo es</span> <span class="oro">por dentro.</span></h2></header>
+  <div class="recibes__carrossel" aria-label="Páginas reales del recetario"><div class="recibes__trilho"><img src="img_pdf_p10-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página interna real del recetario Barra Nobre: receta Pistacho con rosa"><img src="img_pdf_p5-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página interna real del recetario Barra Nobre"><img src="img_pdf_p20-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página interna real del recetario Barra Nobre"><img src="img_pdf_p30-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página interna real del recetario Barra Nobre"><img src="img_pdf_p10-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página interna real del recetario Barra Nobre: receta Pistacho con rosa"><img src="img_pdf_p5-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página interna real del recetario Barra Nobre"><img src="img_pdf_p20-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página interna real del recetario Barra Nobre"><img src="img_pdf_p30-720.svg" width="720" height="1018" loading="lazy" decoding="async" alt="Página interna real del recetario Barra Nobre"></div></div>
+  <div class="recibes__txt">
+    <ul>
+      <li><b>Recetario en PDF</b> · 56 páginas, 48 recetas paso a paso</li>
+      <li><b>12 recetas base y 36 variantes</b> · decoración de autor y fichas de cocina para imprimir</li>
+      <li><b>7 bonos</b> · calculadora de precios, ventas por WhatsApp y más</li>
+      <li><b>Acceso inmediato</b> · pago único</li>
+    </ul>
+    <a class="cta" href="#plan-completo-media">Ver el plan completo</a>
+  </div>
+</section>
+<section class="bonos" aria-label="Bonos incluidos">
+  <header class="cab"><p class="kicker">Bonos incluidos</p><h2 class="h2"><span>Y además, los&nbsp;7&nbsp;bonos</span> <span class="oro">del plan Completo.</span></h2></header>
+  <ul class="bonos__lista"><li class="bonos__it"><img src="img_mk_tapa-b1-crop.svg" width="400" height="566" loading="eager" decoding="async" alt="Portada del Bono 1 · Calculadora de Precios"><div><b>Bono 1 · Calculadora de Precios</b><span>Hoja de Excel para calcular costos, margen y precio por caja.</span></div></li><li class="bonos__it"><img src="img_mk_tapa-b2.webp" width="400" height="566" loading="eager" decoding="async" alt="Portada del Bono 2 · Vende por WhatsApp"><div><b>Bono 2 · Vende por WhatsApp</b><span>30 mensajes editables, guía de fotos y registro de pedidos.</span></div></li><li class="bonos__it"><img src="img_mk_tapa-b3.webp" width="400" height="566" loading="eager" decoding="async" alt="Portada del Bono 3 · Guía de Compras"><div><b>Bono 3 · Guía de Compras</b><span>Dónde buscar coberturas, moldes, ingredientes y cajas en 9 mercados.</span></div></li><li class="bonos__it"><img src="img_mk_tapa-b4.webp" width="400" height="566" loading="eager" decoding="async" alt="Portada del Bono 4 · Adaptaciones y Alérgenos"><div><b>Bono 4 · Adaptaciones y Alérgenos</b><span>Ideas para adaptar recetas y responder a pedidos especiales.</span></div></li><li class="bonos__it"><img src="img_mk_tapa-b5.webp" width="400" height="566" loading="eager" decoding="async" alt="Portada del Bono 5 · Calendario Comercial"><div><b>Bono 5 · Calendario Comercial</b><span>12 campañas de temporada y un plan de preventa.</span></div></li><li class="bonos__it"><img src="img_mk_tapa-b6.webp" width="400" height="566" loading="eager" decoding="async" alt="Portada del Bono 6 · Etiquetas y Tarjetas"><div><b>Bono 6 · Etiquetas y Tarjetas</b><span>Diseños imprimibles para decorar y presentar tus cajas.</span></div></li><li class="bonos__it"><img src="img_mk_tapa-b7.webp" width="400" height="566" loading="eager" decoding="async" alt="Portada del Bono 7 · Pedidos y Eventos"><div><b>Bono 7 · Pedidos y Eventos</b><span>Guía para cotizar y organizar pedidos de 30 a 150 tabletas.</span></div></li></ul>
+  <div class="bonos__cta"><a class="cta" href="#plan-completo-media">Ver el plan completo</a></div>
+</section>
+<section class="crema banda dolor dolor--curta">
   <header class="cab"><p class="kicker">Imagina las posibilidades</p><h2 class="h2"><span>Todo lo que puedes&nbsp;crear</span> <span class="oro">con&nbsp;chocolate.</span></h2></header>
   <ul class="dolor__lista"><li class="dolor__it"><picture><source type="image/webp" srcset="img_os_ap-calendario-800.webp 800w, img_os_ap-calendario.webp 1060w" sizes="(min-width: 900px) 33vw, 100vw"><img src="img_os_ap-calendario.jpg" width="1060" height="1600" loading="lazy" decoding="async" alt="Mesa con una libreta, cajas de regalo y una caja abierta de barras de chocolate"></picture><p><span class="bala bala--no" aria-hidden="true"></span>Imagina sorprender a alguien con una caja de chocolates llena de colores y sabores, preparada por&nbsp;ti.</p></li><li class="dolor__it"><picture><source type="image/webp" srcset="img_os_utensilios-800.webp 800w, img_os_utensilios.webp 1600w" sizes="(min-width: 900px) 33vw, 100vw"><img src="img_os_utensilios.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Utensilios de chocolatería sobre mármol negro: balanza, moldes, guantes y espátulas"></picture><p><span class="bala bala--no" aria-hidden="true"></span>No necesitas ser profesional ni dominar técnicas complicadas de&nbsp;templado.</p></li><li class="dolor__it"><picture><source type="image/webp" srcset="img_os_bono-1-800.webp 800w, img_os_bono-1.webp 1600w" sizes="(min-width: 900px) 33vw, 100vw"><img src="img_os_bono-1.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Tres barras de chocolate junto a una balanza y una libreta en blanco"></picture><p><span class="bala bala--no" aria-hidden="true"></span>Y si deseas vender tus creaciones, también tendrás herramientas para calcular tus precios y organizar tus&nbsp;pedidos.</p></li></ul>
-  <p class="dolor__agita">Cada barra tiene su propia personalidad. Disfruta creando, sorprende a quienes quieres o da vida a tu propio catálogo de chocolatería&nbsp;artesanal.</p>
 </section>
 <section class="noche banda pasos solucion">
   <header class="cab"><p class="kicker">La Fórmula 1 · 1 · 12</p><h2 class="h2"><span>Una fórmula&nbsp;sencilla.</span> <span class="oro">Decenas de&nbsp;posibilidades.</span></h2></header>
   <ol class="pasos__lista"><li class="paso"><div class="paso__img"><picture><source type="image/webp" srcset="img_os_chocolate-800.webp 800w, img_os_chocolate.webp 1600w" sizes="(min-width: 900px) 33vw, 100vw"><img src="img_os_chocolate.jpg" width="1600" height="1060" loading="lazy" decoding="async" alt="Cobertura de chocolate derretida en un bol, con frutos secos alrededor"></picture></div><div class="paso__txt"><span class="paso__n" aria-hidden="true">1</span><h3>Chocolate que no se&nbsp;templa</h3><p>Cobertura de repostería: la derrites en el microondas y endurece con&nbsp;brillo.</p></div></li><li class="paso"><div class="paso__img"><div class="clip clip--pasos" aria-hidden="true"><picture><source type="image/webp" srcset="img_os_proceso.webp" width="1600" height="1067"><img src="img_os_proceso.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt=""></picture></div></div><div class="paso__txt"><span class="paso__n" aria-hidden="true">1</span><h3>Molde para&nbsp;todas</h3><p>El mismo molde de barras en cada receta. No compras uno por&nbsp;sabor.</p></div></li><li class="paso"><div class="paso__img"><div class="clip clip--doce" aria-hidden="true"><picture><source type="image/webp" srcset="img_os_doce-barras.webp" width="1600" height="1060"><img src="img_os_doce-barras.jpg" width="1600" height="1060" loading="lazy" decoding="async" alt=""></picture></div></div><div class="paso__txt"><span class="paso__n" aria-hidden="true">12</span><h3>Decoraciones&nbsp;base</h3><p>Frutos secos, frutas, pétalos o caramelo arriba. Con otra base, otro&nbsp;sabor.</p></div></li></ol>
 </section>
-<section class="crema banda benef">
-  <header class="cab"><p class="kicker">Mucho más que chocolate</p><h2 class="h2"><span>Para regalar, sorprender</span> <span class="oro">o crear tu propio&nbsp;catálogo.</span></h2></header>
-  <ul class="benef__lista"><li class="benef__it"><picture><source type="image/webp" srcset="img_os_caja12-800.webp 800w, img_os_caja12.webp 1600w" sizes="(min-width: 900px) 540px, 44vw"><img src="img_os_caja12.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Caja abierta con doce barras de chocolate de colores y una cinta"></picture><div class="benef__txt"><h3><span class="bala bala--si" aria-hidden="true"></span>Cajas de degustación</h3><p>Combina sabores, colores y texturas en una caja de chocolates de aspecto sofisticado, hecha con tus propias&nbsp;manos.</p></div></li><li class="benef__it"><picture><source type="image/webp" srcset="img_os_ap-cumpleanos-800.webp 800w, img_os_ap-cumpleanos.webp 1067w" sizes="(min-width: 900px) 540px, 44vw"><img src="img_os_ap-cumpleanos.jpg" width="1067" height="1600" loading="lazy" decoding="async" alt="Caja de barras de chocolate junto a una vela de cumpleaños y regalos"></picture><div class="benef__txt"><h3><span class="bala bala--si" aria-hidden="true"></span>Regalos y celebraciones</h3><p>Sorprende en cumpleaños, reuniones, Día de la Madre, Navidad o cualquier ocasión&nbsp;especial.</p></div></li><li class="benef__it"><picture><source type="image/webp" srcset="img_mk_bono-1-800.webp 800w, img_mk_bono-1.webp 1200w" sizes="(min-width: 900px) 540px, 44vw"><img src="img_mk_bono-1.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="La planilla Precio Justo abierta en una tablet sobre la mesa"></picture><div class="benef__txt"><h3><span class="bala bala--si" aria-hidden="true"></span>Tu creatividad también puede generar&nbsp;ingresos</h3><p>Si quieres vender tus creaciones, calcula el costo, el margen y el precio de cada caja con la planilla&nbsp;incluida.</p></div></li><li class="benef__it"><picture><source type="image/webp" srcset="img_os_ap-wa-celular-800.webp 800w, img_os_ap-wa-celular.webp 1060w" sizes="(min-width: 900px) 540px, 44vw"><img src="img_os_ap-wa-celular.jpg" width="1060" height="1600" loading="lazy" decoding="async" alt="Celular con la foto de una caja de barras, al lado de la caja real lista para entregar"></picture><div class="benef__txt"><h3><span class="bala bala--si" aria-hidden="true"></span>Comparte tu propio&nbsp;catálogo</h3><p>Presenta tus chocolates a tus contactos por WhatsApp con ideas de fotografías y mensajes listos para&nbsp;adaptar.</p></div></li><li class="benef__it"><picture><source type="image/webp" srcset="img_os_formula-800.webp 800w, img_os_formula.webp 1600w" sizes="(min-width: 900px) 540px, 44vw"><img src="img_os_formula.jpg" width="1600" height="1060" loading="lazy" decoding="async" alt="Molde de barras con chocolate recién llenado y un bol de cobertura"></picture><div class="benef__txt"><h3><span class="bala bala--si" aria-hidden="true"></span>Sin equipos&nbsp;caros</h3><p>Empieza con un molde, cobertura de repostería, frutos secos y cajas, sin necesidad de una cocina&nbsp;profesional.</p></div></li></ul>
+<div class="cta-meio"><a class="cta" href="#plan-completo-media">Ver el plan</a></div>
+<section class="crema faixa" aria-label="Para regalar o vender">
+  <ul class="faixa__lista">
+    <li><b>Cajas para regalar y celebrar</b> · cumpleaños, Día de la Madre, Navidad y cualquier ocasión especial.</li>
+    <li><b>Si quieres vender</b> · calculadora de costos y margen, y tu catálogo por WhatsApp con mensajes listos para adaptar.</li>
+    <li><b>Sin equipos caros</b> · un molde, cobertura de repostería, frutos secos y cajas. Sin cocina profesional.</li>
+  </ul>
 </section>
 <section class="osc banda sabores" id="doce">
   <header class="cab"><p class="kicker">Un mundo de sabores</p><h2 class="h2"><span>48 recetas de chocolate</span> <span class="oro">para despertar tu&nbsp;creatividad.</span></h2></header>
   <ol class="carta"><li><picture><source type="image/webp" srcset="img_os_variantes-01-800.webp 800w, img_os_variantes-01.webp 1600w" sizes="(min-width: 900px) 25vw, (min-width: 700px) 33vw, 50vw"><img src="img_os_variantes-01.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Tres variantes de la barra Almendra y Sal, con otra base u otra corona"></picture><span class="n">N.º 01</span><b>Almendra y&nbsp;Sal</b></li><li><picture><source type="image/webp" srcset="img_os_variantes-02-800.webp 800w, img_os_variantes-02.webp 1600w" sizes="(min-width: 900px) 25vw, (min-width: 700px) 33vw, 50vw"><img src="img_os_variantes-02.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Tres variantes de la barra Pistacho Frambuesa, con otra base u otra corona"></picture><span class="n">N.º 02</span><b>Pistacho&nbsp;Frambuesa</b></li><li><picture><source type="image/webp" srcset="img_os_variantes-03-800.webp 800w, img_os_variantes-03.webp 1600w" sizes="(min-width: 900px) 25vw, (min-width: 700px) 33vw, 50vw"><img src="img_os_variantes-03.jpg" width="1600" height="1060" loading="lazy" decoding="async" alt="Tres variantes de la barra Avellana Praliné, con otra base u otra corona"></picture><span class="n">N.º 03</span><b>Avellana&nbsp;Praliné</b></li><li><picture><source type="image/webp" srcset="img_os_variantes-04-800.webp 800w, img_os_variantes-04.webp 1600w" sizes="(min-width: 900px) 25vw, (min-width: 700px) 33vw, 50vw"><img src="img_os_variantes-04.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Tres variantes de la barra Pecán Canela, con otra base u otra corona"></picture><span class="n">N.º 04</span><b>Pecán&nbsp;Canela</b></li><li><picture><source type="image/webp" srcset="img_os_variantes-05-800.webp 800w, img_os_variantes-05.webp 1600w" sizes="(min-width: 900px) 25vw, (min-width: 700px) 33vw, 50vw"><img src="img_os_variantes-05.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Tres variantes de la barra Coco Cajú, con otra base u otra corona"></picture><span class="n">N.º 05</span><b>Coco&nbsp;Cajú</b></li><li><picture><source type="image/webp" srcset="img_os_variantes-06-800.webp 800w, img_os_variantes-06.webp 1600w" sizes="(min-width: 900px) 25vw, (min-width: 700px) 33vw, 50vw"><img src="img_os_variantes-06.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Tres variantes de la barra Rosa Frutos Rojos, con otra base u otra corona"></picture><span class="n">N.º 06</span><b>Rosa Frutos&nbsp;Rojos</b></li><li><picture><source type="image/webp" srcset="img_os_variantes-07-800.webp 800w, img_os_variantes-07.webp 1600w" sizes="(min-width: 900px) 25vw, (min-width: 700px) 33vw, 50vw"><img src="img_os_variantes-07.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Tres variantes de la barra Naranja Almendra, con otra base u otra corona"></picture><span class="n">N.º 07</span><b>Naranja&nbsp;Almendra</b></li><li><picture><source type="image/webp" srcset="img_os_variantes-08-800.webp 800w, img_os_variantes-08.webp 1600w" sizes="(min-width: 900px) 25vw, (min-width: 700px) 33vw, 50vw"><img src="img_os_variantes-08.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Tres variantes de la barra Maní Caramelo, con otra base u otra corona"></picture><span class="n">N.º 08</span><b>Maní&nbsp;Caramelo</b></li><li><picture><source type="image/webp" srcset="img_os_variantes-09-800.webp 800w, img_os_variantes-09.webp 1600w" sizes="(min-width: 900px) 25vw, (min-width: 700px) 33vw, 50vw"><img src="img_os_variantes-09.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Tres variantes de la barra Verde Pistacho Limón, con otra base u otra corona"></picture><span class="n">N.º 09</span><b>Verde Pistacho&nbsp;Limón</b></li><li><picture><source type="image/webp" srcset="img_os_variantes-10-800.webp 800w, img_os_variantes-10.webp 1600w" sizes="(min-width: 900px) 25vw, (min-width: 700px) 33vw, 50vw"><img src="img_os_variantes-10.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Tres variantes de la barra Arándano Nuez, con otra base u otra corona"></picture><span class="n">N.º 10</span><b>Arándano&nbsp;Nuez</b></li><li><picture><source type="image/webp" srcset="img_os_variantes-11-800.webp 800w, img_os_variantes-11.webp 1600w" sizes="(min-width: 900px) 25vw, (min-width: 700px) 33vw, 50vw"><img src="img_os_variantes-11.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Tres variantes de la barra Café Avellana, con otra base u otra corona"></picture><span class="n">N.º 11</span><b>Café&nbsp;Avellana</b></li><li><picture><source type="image/webp" srcset="img_os_variantes-12-800.webp 800w, img_os_variantes-12.webp 1600w" sizes="(min-width: 900px) 25vw, (min-width: 700px) 33vw, 50vw"><img src="img_os_variantes-12.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Tres variantes de la barra Barra Especiada, con otra base u otra corona"></picture><span class="n">N.º 12</span><b>Barra&nbsp;Especiada</b></li></ol>
 </section>
-<section class="noche llevas">
-  <div class="llevas__top">
-    <div class="llevas__foto"><picture><source type="image/webp" srcset="img_mk_bundle-completo-800.webp 800w, img_mk_bundle-completo.webp 1600w" sizes="(min-width: 900px) 55vw, 100vw"><img src="img_mk_bundle-completo.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Todo lo que incluye Barra Nobre: el libro de tapa dura, los siete bonos y la planilla en una tablet"></picture></div>
-    <div class="llevas__txt">
-      <header class="cab"><p class="kicker">Qué te llevas</p><h2 class="h2"><span>Todo para llevar tus&nbsp;creaciones</span> <span class="oro">al siguiente&nbsp;nivel.</span></h2><p class="lead">Explora el contenido del plan Completo: el recetario de 56 páginas con 12 recetas base y 36 variantes, más siete bonos para elegir ingredientes, presentar tus chocolates y comercializarlos si así lo&nbsp;deseas.</p></header>
-    </div>
-  </div>
-  <div class="llevas__pags">
-    <p class="rot llevas__rot">Así se ve por dentro</p>
-    <div class="libro"><div class="folhas"><div class="folhas__trilho"><img src="img_pdf_p1.webp" width="910" height="1287" loading="lazy" alt="Página 1 del libro"><img src="img_pdf_p5.webp" width="910" height="1287" loading="lazy" alt="Página 5 del libro"><img src="img_pdf_p6.webp" width="910" height="1287" loading="lazy" alt="Página 6 del libro"><img src="img_pdf_p7.webp" width="910" height="1287" loading="lazy" alt="Página 7 del libro"><img src="img_pdf_p10.webp" width="910" height="1287" loading="lazy" alt="Página 10 del libro"><img src="img_pdf_p11.webp" width="910" height="1287" loading="lazy" alt="Página 11 del libro"><img src="img_pdf_p12.webp" width="910" height="1287" loading="lazy" alt="Página 12 del libro"><img src="img_pdf_p20.webp" width="910" height="1287" loading="lazy" alt="Página 20 del libro"><img src="img_pdf_p30.webp" width="910" height="1287" loading="lazy" alt="Página 30 del libro"><img src="img_pdf_p38.webp" width="910" height="1287" loading="lazy" alt="Página 38 del libro"><img src="img_pdf_p52.webp" width="910" height="1287" loading="lazy" alt="Página 52 del libro"><img src="img_pdf_p1.webp" width="910" height="1287" loading="lazy" aria-hidden="true" alt="Página 1 del libro"><img src="img_pdf_p5.webp" width="910" height="1287" loading="lazy" aria-hidden="true" alt="Página 5 del libro"><img src="img_pdf_p6.webp" width="910" height="1287" loading="lazy" aria-hidden="true" alt="Página 6 del libro"><img src="img_pdf_p7.webp" width="910" height="1287" loading="lazy" aria-hidden="true" alt="Página 7 del libro"><img src="img_pdf_p10.webp" width="910" height="1287" loading="lazy" aria-hidden="true" alt="Página 10 del libro"><img src="img_pdf_p11.webp" width="910" height="1287" loading="lazy" aria-hidden="true" alt="Página 11 del libro"><img src="img_pdf_p12.webp" width="910" height="1287" loading="lazy" aria-hidden="true" alt="Página 12 del libro"><img src="img_pdf_p20.webp" width="910" height="1287" loading="lazy" aria-hidden="true" alt="Página 20 del libro"><img src="img_pdf_p30.webp" width="910" height="1287" loading="lazy" aria-hidden="true" alt="Página 30 del libro"><img src="img_pdf_p38.webp" width="910" height="1287" loading="lazy" aria-hidden="true" alt="Página 38 del libro"><img src="img_pdf_p52.webp" width="910" height="1287" loading="lazy" aria-hidden="true" alt="Página 52 del libro"></div></div></div>
-    <p class="libro__pie">56 páginas: las 48 recetas con su foto y su paso a paso, decoración de autor y fichas de cocina para&nbsp;imprimir.</p>
-  </div>
-</section>
-<div class="banda-clip"><div class="clip clip--caja" aria-hidden="true"><picture><source type="image/webp" srcset="img_os_caja12.webp" width="1600" height="1067"><img src="img_os_caja12.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt=""></picture></div></div>
+<div class="cta-meio"><a class="cta" href="#plan-completo-media">Ver el plan</a></div>
 <section class="oferta crema" id="oferta">
   <header class="cab"><p class="kicker">La oferta</p><h2 class="h2"><span>Convierte tu&nbsp;creatividad</span> <span class="oro">en algo delicioso y&nbsp;especial.</span></h2></header>
   <p class="bn-intro">Llévate el recetario completo con las herramientas para vender tus chocolates.</p>
@@ -631,16 +655,18 @@ strong { font-weight: 500; color: var(--crema) }
         </ul>
       </div>
       <div class="bn-purchase">
-        <div>
-          <p class="bn-plan__price"><small>US$</small> 9</p>
-          <p class="bn-plan__pay">Pago único</p>
+        <div class="bn-preco">
+          <p class="bn-preco__antes">De <s>US$ 19,99</s></p>
+          <p class="bn-preco__por">Por solo</p>
+          <p class="bn-preco__valor"><span class="bn-preco__moeda">US$</span><span class="bn-preco__numero">9</span></p>
+          <p class="bn-preco__pay"><span>Pago único</span></p>
         </div>
-        <a class="cta" role="button" data-bn-plan="completo" aria-disabled="true">Checkout pendiente</a>
+        <a class="cta" data-bn-plan="completo" data-checkout href="https://pay.hotmart.com/X108612856C?off=qi4hlda1&amp;checkoutMode=10">Elegir el Completo</a>
       </div>
     </article>
   </div>
   <script src="barra-checkouts.js"></script>
-  <!--CD--><p class="cd cd--oferta" data-cd-caja><span data-cd="faltan">Faltan</span> <b data-cd="n">32</b> <span data-cd="dias">días</span> para <span data-cd="fecha">Navidad</span>, <span data-cd="nota">una ocasión especial para regalar chocolate</span>. Empieza a explorar tus recetas y prepara tus propias cajas para sorprender.</p><!--/CD-->
+  <!--CD--><p class="cd cd--oferta" data-cd-caja><span data-cd="frase">Siempre hay una ocasión especial para regalar chocolate.</span> Empieza a explorar tus recetas y prepara tus propias cajas para sorprender.</p><!--/CD-->
   <div class="garantia">
     <svg class="sello" viewBox="0 0 120 120" role="img" aria-label="Garantía de 7 días">
   <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1"/>
@@ -656,14 +682,14 @@ strong { font-weight: 500; color: var(--crema) }
 <div class="banda-clip"><div class="clip clip--oro" aria-hidden="true"><picture><source type="image/webp" srcset="img_os_variantes-06.webp" width="1600" height="1067"><img src="img_os_variantes-06.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt=""></picture></div></div>
 <section class="osc banda faq">
   <header class="cab"><p class="kicker">Preguntas</p><h2 class="h2"><span>Lo que&nbsp;más</span> <span class="oro">nos&nbsp;preguntan.</span></h2></header>
-  <div class="wrap"><div class="faq__lista"><details><summary>¿Necesito saber hacer&nbsp;chocolate?</summary><p>No. El libro arranca desde cero y trae cada paso explicado, con gramos y tiempos. Puedes comenzar con un microondas y seguir las instrucciones a tu ritmo.</p></details><details><summary>¿Sirve para mi&nbsp;país?</summary><p>Sí. La guía de compras del plan Completo detalla qué comprar y dónde en Argentina, Uruguay, México, Colombia, Chile, Perú, Ecuador, España y Estados Unidos. En cualquier otro país los insumos son los mismos (cobertura, un molde de barras, frutos secos y cajas) y la planilla calcula en tu moneda.</p></details><details><summary>¿Y si vivo en un lugar&nbsp;caluroso?</summary><p>El libro tiene una sección para eso: dónde guardar las barras, cuándo usar el refrigerador y cómo transportarlas para que lleguen enteras. Y la cobertura tolera el calor mejor que el chocolate templado.</p></details><details><summary>¿Cuánto duran las&nbsp;barras?</summary><p>Bien guardadas, entre 3 y 6 semanas según la corona. Por eso puedes producir con anticipación para cada fecha y tomar pedidos sin correr.</p></details><details><summary>¿Cómo recibo el&nbsp;material?</summary><p>Apenas se acredita el pago te llega un correo con el acceso a tu biblioteca. Recibes el recetario en PDF con los siete bonos, incluida la calculadora de precios.</p></details><details><summary>¿Y si no me&nbsp;sale?</summary><p>Escribe a nuestro soporte y te ayudamos a encontrar qué pasó y a resolverlo (una foto ayuda). Esa es nuestra Garantía de Satisfacción de 7 días: te acompañamos hasta que tus barras salgan bien.</p></details></div></div>
+  <div class="wrap"><div class="faq__lista"><details><summary>¿Cómo recibo el&nbsp;material?</summary><p>Apenas se acredita el pago te llega un correo con el acceso a tu biblioteca. Recibes el recetario en PDF con los siete bonos, incluida la calculadora de precios.</p></details><details><summary>¿Necesito saber hacer&nbsp;chocolate?</summary><p>No. El libro arranca desde cero y trae cada paso explicado, con gramos y tiempos. Puedes comenzar con un microondas y seguir las instrucciones a tu ritmo.</p></details><details><summary>¿Sirve para mi&nbsp;país?</summary><p>Sí. La guía de compras del plan Completo detalla qué comprar y dónde en Argentina, Uruguay, México, Colombia, Chile, Perú, Ecuador, España y Estados Unidos. En cualquier otro país los insumos son los mismos (cobertura, un molde de barras, frutos secos y cajas) y la planilla calcula en tu moneda.</p></details><details><summary>¿Y si no me&nbsp;sale?</summary><p>Escribe a nuestro soporte y te ayudamos a encontrar qué pasó y a resolverlo (una foto ayuda). Esa es nuestra Garantía de Satisfacción de 7 días: te acompañamos hasta que tus barras salgan bien.</p></details><details><summary>¿Y si vivo en un lugar&nbsp;caluroso?</summary><p>El libro tiene una sección para eso: dónde guardar las barras, cuándo usar el refrigerador y cómo transportarlas para que lleguen enteras. Y la cobertura tolera el calor mejor que el chocolate templado.</p></details><details><summary>¿Cuánto duran las&nbsp;barras?</summary><p>Bien guardadas, entre 3 y 6 semanas según la corona. Por eso puedes producir con anticipación para cada fecha y tomar pedidos sin correr.</p></details></div></div>
+<div class="cta-meio cta-meio--faq"><a class="cta" href="#plan-completo-media">Ver el plan completo</a></div>
 </section>
 <section class="cierre" id="cierre">
   <div class="cierre__foto"><div class="clip clip--cierre" aria-hidden="true"><picture><source type="image/webp" srcset="img_os_cierre.webp" width="1067" height="1600"><img src="img_os_cierre.jpg" width="1067" height="1600" loading="lazy" decoding="async" alt=""></picture></div></div>
   <div class="cierre__txt wrap">
     <h2 class="h2"><span>Imagina tu primera caja</span> <span class="oro">hecha con tus propias&nbsp;manos.</span></h2>
     <p class="cd cd--cierre">Para regalar, celebrar o comenzar tu propio catálogo. Descubre todo lo que puedes crear con Barra Nobre.</p>
-    <p class="ks-final-price" style="font-size:clamp(34px,7vw,56px)">US$ 9</p>
     <a class="cta" href="#plan-completo">Ver el plan</a>
   </div>
 </section>
@@ -679,7 +705,6 @@ strong { font-weight: 500; color: var(--crema) }
 <div class="fija" id="ks-sticky" aria-hidden="true">
   <p class="fija__cd">Barra Nobre · Plan Completo</p>
   <div class="fija__in">
-    <div class="fija__p"><span>US$ 9</span></div>
     <a class="cta" href="#plan-completo-media" tabindex="-1">Ver el plan</a>
   </div>
 </div>
@@ -755,7 +780,7 @@ strong { font-weight: 500; color: var(--crema) }
     vids.forEach(function (v) { if (io) io.observe(v); else jugar(v); });
     addEventListener('load', function () {
       cargo = true;
-      vids.forEach(function (v) { if (v.hasAttribute('data-hero') && visible.get(v) !== false) jugar(v); });
+      vids.forEach(function (v) { if (v.hasAttribute('data-hero') && visible.get(v) !== false) setTimeout(function(){ jugar(v); }, 2500); });
     });
     function cambio() { vids.forEach(function (v) { if (quieto.matches) { parar(v); v.classList.remove('on'); } else if (visible.get(v)) jugar(v); }); }
     if (quieto.addEventListener) quieto.addEventListener('change', cambio);
@@ -778,7 +803,7 @@ strong { font-weight: 500; color: var(--crema) }
     if (dias >= d.margen) return { f: d.fechas[i].f, n: d.fechas[i].n, nota: d.fechas[i].nota, dias: dias };
   }
   return null;
-};function pintar(){try{var c=calcularCuenta(D,Date.now());var cajas=document.querySelectorAll("[data-cd-caja]");if(!c){for(var i=0;i<cajas.length;i++)cajas[i].hidden=true;return;}var t={faltan:c.dias===1?"Falta":"Faltan",n:String(c.dias),dias:c.dias===1?"día":"días",fecha:c.n,nota:c.nota};var els=document.querySelectorAll("[data-cd]");for(var j=0;j<els.length;j++){var k=els[j].getAttribute("data-cd");if(t[k]!=null&&els[j].textContent!==t[k])els[j].textContent=t[k];}}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",pintar);else pintar();setInterval(pintar,60000);})();</script>
+};function pintar(){try{var c=calcularCuenta(D,Date.now());var cajas=document.querySelectorAll("[data-cd-caja]");if(!c){for(var i=0;i<cajas.length;i++)cajas[i].hidden=true;return;}var t={frase:(c.dias===1?"Falta 1 día":"Faltan "+c.dias+" días")+" para "+c.n+", "+c.nota+"."};var els=document.querySelectorAll("[data-cd]");for(var j=0;j<els.length;j++){var k=els[j].getAttribute("data-cd");if(t[k]!=null&&els[j].textContent!==t[k])els[j].textContent=t[k];}}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",pintar);else pintar();setInterval(pintar,60000);})();</script>
 <style>
 @media (max-width: 899px) {
   .bn-plan:not(.bn-plan--completo) .bn-plan__media img { width: min(146px,100%); height: auto; aspect-ratio: 800 / 1321; object-fit: contain; margin: auto }
@@ -814,9 +839,126 @@ strong { font-weight: 500; color: var(--crema) }
 @media (prefers-reduced-motion: reduce) { .bn-plan .cta[data-bn-plan] { animation: none } }
 </style>
 <style>
-/* Botão do Plano Completo na mesma cor do Plano Básico */
+/* Botão do Plano Completo */
 .bn-plan--completo .cta[data-bn-plan] { background: var(--frambuesa); color: #fff; border-color: var(--frambuesa) }
 .bn-plan--completo .cta[data-bn-plan]:hover { background: var(--frambuesa-h); border-color: var(--frambuesa-h) }
+</style>
+<style>
+/* Prévia ajustada 27/12 (Clarity): hero curta com CTA, bloco qué recibes, menos altura mobile */
+.hero__cta { margin-top:22px }
+.hero__micro { margin-top:12px; font:500 11px/1.5 var(--txt); letter-spacing:.14em; text-transform:uppercase; color:rgba(243,233,220,.72) }
+.recibes { display:grid; grid-template-columns:1fr; gap:18px; align-items:center; background:var(--choco-800); padding:28px 22px; border-bottom:1px solid var(--linea) }
+.recibes img { width:min(100%,360px); height:auto; border-radius:10px; margin:0 auto }
+.recibes__txt .kicker { justify-content:flex-start; padding-left:0 }
+.recibes__txt ul { list-style:none; margin:14px 0 20px; padding:0 }
+.recibes__txt li { padding:9px 0; border-bottom:1px solid rgba(194,154,91,.18); color:rgba(243,233,220,.88); font:400 15px/1.5 var(--txt) }
+.recibes__txt li b { color:var(--oro-claro); font-weight:500 }
+@media (min-width:900px){
+  .recibes { grid-template-columns:minmax(0,520px) minmax(0,520px); justify-content:center; gap:44px; padding:44px 40px }
+  .hero__cta { margin-top:26px }
+}
+@media (max-width:899px){
+  .hero { padding-bottom:28px }
+  .hero__txt { padding-top:20px }
+  .hero__arte { margin-top:6px }
+  .hero__arte img { height:min(66vw,560px); object-position:50% 92% }
+  .hero__cifras { padding-top:18px }
+}
+</style>
+
+<style>
+/* v5 (27/12, ordem do Sidiney): material por dentro com a página INTEIRA e texto completo, sem corte lateral; em seguida os bônus */
+.folhas{overflow:visible;padding:6px 0 10px}
+.folhas__trilho{position:relative;display:block;width:min(88vw,380px);aspect-ratio:910/1287;margin:0 auto;animation:none}
+.folhas img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;animation:pagina-inteira 40s linear infinite;background:#fff}
+.folhas img:nth-child(n+11){display:none}
+.folhas img:nth-child(1){animation-delay:-2s}
+.folhas img:nth-child(2){animation-delay:2s}
+.folhas img:nth-child(3){animation-delay:6s}
+.folhas img:nth-child(4){animation-delay:10s}
+.folhas img:nth-child(5){animation-delay:14s}
+.folhas img:nth-child(6){animation-delay:18s}
+.folhas img:nth-child(7){animation-delay:22s}
+.folhas img:nth-child(8){animation-delay:26s}
+.folhas img:nth-child(9){animation-delay:30s}
+.folhas img:nth-child(10){animation-delay:34s}
+.folhas img:nth-child(11){animation-delay:38s}
+@keyframes pagina-inteira{0%{opacity:0}2%{opacity:1}9%{opacity:1}11%{opacity:0}100%{opacity:0}}
+.recibes__carrossel{overflow:visible;width:min(86vw,340px);margin:0 auto}
+.recibes__trilho{position:relative;display:block;width:100%;aspect-ratio:720/1018;animation:none}
+.recibes .recibes__trilho img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;animation:pagina-recibes 16s linear infinite;background:#fff;margin:0}
+.recibes .recibes__trilho img:nth-child(n+5){display:none}
+.recibes .recibes__trilho img:nth-child(1){animation-delay:-2s}
+.recibes .recibes__trilho img:nth-child(2){animation-delay:2s}
+.recibes .recibes__trilho img:nth-child(3){animation-delay:6s}
+.recibes .recibes__trilho img:nth-child(4){animation-delay:10s}
+@keyframes pagina-recibes{0%{opacity:0}3%{opacity:1}22%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.folhas img,.recibes .recibes__trilho img{animation:none}.folhas img:first-child,.recibes .recibes__trilho img:first-child{opacity:1}}
+.bonos{padding:44px 22px 48px;background:var(--choco-800,#241109);border-top:1px solid var(--linea)}
+.bonos .cab{text-align:center}
+.bonos__lista{list-style:none;margin:26px auto 0;padding:0;max-width:640px;display:grid;gap:14px}
+.bonos__it{display:flex;gap:16px;align-items:center;background:rgba(243,233,220,.04);border:1px solid rgba(194,154,91,.22);border-radius:14px;padding:12px 16px 12px 12px}
+.bonos__it img{flex:none;width:74px;height:105px;object-fit:cover;border-radius:6px}
+.bonos__it b{display:block;color:var(--oro-claro);font:500 16px/1.3 var(--txt)}
+.bonos__it span{display:block;margin-top:4px;color:rgba(243,233,220,.82);font:400 14px/1.5 var(--txt)}
+.bonos__cta{text-align:center;margin-top:28px}
+@media (min-width:900px){.bonos__lista{grid-template-columns:1fr 1fr;max-width:980px}}
+</style>
+
+<style>
+/* v6 (27/12, enxugada aprovada pelo Sidiney): Hero -> Que recibes -> Bonos -> Dor curta -> Formula -> faixa -> Sabores -> Card -> FAQ -> Cierre */
+.faixa{padding:34px 22px}
+.faixa__lista{list-style:none;margin:0 auto;padding:0;max-width:640px;display:grid;gap:0}
+.faixa__lista li{padding:12px 2px;border-bottom:1px solid rgba(42,24,16,.14);font:400 15.5px/1.55 var(--txt);color:var(--tinta-2)}
+.faixa__lista li:last-child{border-bottom:0}
+.faixa__lista b{color:var(--tinta);font-weight:500}
+.banda.dolor--curta{padding-top:40px;padding-bottom:40px}
+@media (min-width:900px){.faixa__lista{max-width:760px}}
+</style>
+
+<style>
+/* v9 (27/12, modelo do Sidiney): preco simples — De riscado / Por solo / US$ pequeno + 9 gigante, sem enfeite */
+.bn-plan--completo .bn-purchase{display:block;text-align:center;padding-top:22px}
+.bn-preco{display:flex;flex-direction:column;align-items:center}
+.bn-plan--completo .bn-preco__antes{margin:0;font:600 21px/1.3 var(--txt);color:#fff3e1}
+.bn-preco__antes s{text-decoration-thickness:1.5px;text-decoration-color:rgba(224,200,171,.8)}
+.bn-plan--completo .bn-preco__por{margin:2px 0 0;font:600 21px/1.3 var(--txt);color:#fff3e1}
+.bn-plan--completo .bn-preco__valor{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:0;color:#f6d29c;line-height:1}
+.bn-plan--completo .bn-preco__moeda{font:700 26px/1 var(--txt);color:#f6d29c;padding-bottom:14px}
+.bn-plan--completo .bn-preco__numero{font:700 110px/.95 var(--txt);color:#f6d29c}
+.bn-plan--completo .bn-preco__pay{margin:8px 0 0;font:500 14px/1 var(--txt);color:#f0ddc2}
+.bn-plan--completo .bn-purchase .cta{display:block;width:min(100%,430px);margin:22px auto 4px;padding:17px 20px;font-size:14px;letter-spacing:.12em}
+@media (max-width:540px){.bn-plan--completo .bn-preco__numero{font-size:100px}.bn-plan--completo .bn-preco__moeda{font-size:24px;padding-bottom:12px}}
+</style>
+
+<style>
+/* v10 (27/12, ordem do Sidiney): botao do card ROSA PADRAO e PULSANDO desde o nascimento.
+   So o botao do card pulsa; os outros botoes nao tem animacao. */
+@keyframes bn-pulsa { 0%,100% { transform: scale(1) } 50% { transform: scale(1.045) } }
+.bn-plan--completo .bn-purchase .cta[data-bn-plan="completo"],
+.bn-plan--completo .bn-purchase .cta[data-bn-plan="completo"][aria-disabled="true"] {
+  background: var(--frambuesa);
+  color: #fff;
+  border: 1px solid var(--frambuesa);
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(196,61,99,.45);
+  animation: bn-pulsa 1.6s ease-in-out infinite;
+  will-change: transform;
+}
+.bn-plan--completo .bn-purchase .cta[data-bn-plan="completo"]:hover {
+  background: var(--frambuesa-h);
+  border-color: var(--frambuesa-h);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bn-plan--completo .bn-purchase .cta[data-bn-plan="completo"] { animation: none }
+}
+</style>
+<style>
+/* v11 (27/12, ordem do Sidiney): titulo acima do carrossel do material */
+.recibes__cab{grid-column:1/-1;padding:0}
+.recibes__cab .h2{margin-top:10px}
 </style>
 </body>
 </html>

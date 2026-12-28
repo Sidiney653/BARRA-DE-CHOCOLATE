@@ -1,10 +1,9 @@
 /* Cole os dois links definitivos da Hotmart abaixo, depois de conferir os valores. */
 (function () {
   const links = {
-    basico: "https://pay.hotmart.com/R108835716D?off=60bdrvho&checkoutMode=10",   // US$ 9
-    completo: "https://pay.hotmart.com/X108612856C?off=qi4hlda1&checkoutMode=10" // US$ 19,99
+    completo: "https://pay.hotmart.com/X108612856C?off=qi4hlda1&checkoutMode=10" // Plan Completo US$ 9
   };
-  const labels = { basico: "Elegir el Básico", completo: "Elegir el Completo" };
+  const labels = { completo: "Elegir el Completo" };
   document.querySelectorAll("[data-bn-plan]").forEach(function (button) {
     const plan = button.dataset.bnPlan;
     try {
