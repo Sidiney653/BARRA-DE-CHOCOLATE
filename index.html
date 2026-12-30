@@ -525,7 +525,7 @@ strong { font-weight: 500; color: var(--crema) }
     .bn-includes__list, .bn-purchase { grid-template-columns: minmax(0,1fr) }
     .bn-includes__list { row-gap: 2px }
   }
-  #plan-completo { position: relative; scroll-margin-top: 16px } #plan-completo-media { scroll-margin-top: 56px }
+  #plan-completo { position: relative; scroll-margin-top: 16px } #plan-completo-media { scroll-margin-top: 56px } #plan-completo-compra { scroll-margin-top: 56px }
   #comparar-planes { position: absolute; top: -10px; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); scroll-margin-top: calc(100vh - 144px); scroll-margin-top: calc(100dvh - clamp(129px,17dvh,156px)) }
   @media (max-width: 540px) {
     #plan-completo .bn-plan__body { grid-row: 1 }
@@ -881,7 +881,7 @@ html{scrollbar-gutter:stable}
           <li><b>Pedidos y Eventos</b>Guía para cotizar y organizar pedidos de 30 a 150 tabletas.</li>
         </ul>
       </div>
-      <div class="bn-purchase">
+      <div class="bn-purchase" id="plan-completo-compra">
         <div class="bn-preco">
           <p class="bn-preco__antes">De <s>US$ 29,90</s></p>
           <p class="bn-preco__por">Por solo</p>
@@ -931,7 +931,7 @@ html{scrollbar-gutter:stable}
 <div class="fija" id="ks-sticky" aria-hidden="true">
   <p class="fija__cd">Barra Nobre · Plan Completo</p>
   <div class="fija__in">
-    <a class="cta" href="#plan-completo-media" tabindex="-1">Ver el plan</a>
+    <a class="cta" href="#plan-completo-compra" tabindex="-1">Ver el plan</a>
   </div>
 </div>
 
