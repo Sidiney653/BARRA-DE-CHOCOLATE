@@ -944,6 +944,20 @@ html{scrollbar-gutter:stable}
       var precio = document.getElementById('oferta');
       var cierre = document.getElementById('cierre');
       if (!barra || !precio) return;
+      // Móvil: mostrar el final de la tarjeta, con los bonos visibles por encima del precio y el botón de compra.
+      var enlaceFijo = barra.querySelector('a');
+      var tarjeta = document.getElementById('plan-completo');
+      if (enlaceFijo && tarjeta) enlaceFijo.addEventListener('click', function (e) {
+        if (!window.matchMedia('(max-width: 899px)').matches || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        tarjeta.scrollIntoView({ block: 'end', inline: 'nearest', behavior: 'instant' });
+        requestAnimationFrame(function () {
+          var vista = window.visualViewport;
+          var fondo = vista ? vista.offsetTop + vista.height : window.innerHeight;
+          var delta = tarjeta.getBoundingClientRect().bottom - fondo;
+          if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: 'instant' });
+        });
+      });
       var pedido = false;
       function tapa(el) { if (!el) return false; var r = el.getBoundingClientRect(); return r.top < innerHeight * 0.92 && r.bottom > 0; }
       function evaluar() {
