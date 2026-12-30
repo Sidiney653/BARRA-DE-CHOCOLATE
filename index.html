@@ -944,20 +944,45 @@ html{scrollbar-gutter:stable}
       var precio = document.getElementById('oferta');
       var cierre = document.getElementById('cierre');
       if (!barra || !precio) return;
-      // Móvil: mostrar el final de la tarjeta, con los bonos visibles por encima del precio y el botón de compra.
+      // Móvil: bajar suavemente hasta el final de la tarjeta, dejando visibles los bonos, el precio y el botón de compra.
       var enlaceFijo = barra.querySelector('a');
       var tarjeta = document.getElementById('plan-completo');
-      if (enlaceFijo && tarjeta) enlaceFijo.addEventListener('click', function (e) {
-        if (!window.matchMedia('(max-width: 899px)').matches || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        tarjeta.scrollIntoView({ block: 'end', inline: 'nearest', behavior: 'instant' });
-        requestAnimationFrame(function () {
-          var vista = window.visualViewport;
-          var fondo = vista ? vista.offsetTop + vista.height : window.innerHeight;
-          var delta = tarjeta.getBoundingClientRect().bottom - fondo;
-          if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: 'instant' });
+      var animacionPlan = 0;
+      function cancelarDesplazamientoPlan() {
+        if (animacionPlan) cancelAnimationFrame(animacionPlan);
+        animacionPlan = 0;
+      }
+      if (enlaceFijo && tarjeta) {
+        ['touchstart', 'wheel', 'keydown'].forEach(function (tipo) {
+          window.addEventListener(tipo, cancelarDesplazamientoPlan, { passive: true });
         });
-      });
+        enlaceFijo.addEventListener('click', function (e) {
+          if (!window.matchMedia('(max-width: 899px)').matches || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          cancelarDesplazamientoPlan();
+          var origen = window.scrollY;
+          var inicio = null;
+          var duracion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 950;
+          function destino() {
+            var vista = window.visualViewport;
+            var fondo = vista ? vista.offsetTop + vista.height : window.innerHeight;
+            return Math.max(0, window.scrollY + tarjeta.getBoundingClientRect().bottom - fondo);
+          }
+          function bajar(tiempo) {
+            if (inicio === null) inicio = tiempo;
+            var p = duracion ? Math.min(1, (tiempo - inicio) / duracion) : 1;
+            var suave = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+            window.scrollTo({ top: origen + (destino() - origen) * suave, behavior: 'instant' });
+            if (p < 1) animacionPlan = requestAnimationFrame(bajar);
+            else animacionPlan = requestAnimationFrame(function () {
+              animacionPlan = 0;
+              var final = destino();
+              if (Math.abs(window.scrollY - final) > 2) window.scrollTo({ top: final, behavior: 'instant' });
+            });
+          }
+          animacionPlan = requestAnimationFrame(bajar);
+        });
+      }
       var pedido = false;
       function tapa(el) { if (!el) return false; var r = el.getBoundingClientRect(); return r.top < innerHeight * 0.92 && r.bottom > 0; }
       function evaluar() {
