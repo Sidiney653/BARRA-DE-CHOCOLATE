@@ -796,6 +796,33 @@ html{scrollbar-gutter:stable}
 .bonos__it img{aspect-ratio:74/105}
 @media (min-width:900px){.bonos__it img{aspect-ratio:96/136}.hero__arte img{aspect-ratio:1/1}}
 </style>
+<style id="bn-card-mobile-compact">
+/* Sólo en móvil: tarjeta completa, con los siete bonos y la compra en una sola vista cuando el alto lo permite. */
+@media (max-width: 899px) {
+  #plan-completo { scroll-margin-top: 52px; scroll-margin-bottom: 4px; grid-template-columns: minmax(65px,30%) minmax(0,1fr); gap: 9px; padding: 12px; align-items: center }
+  #plan-completo .bn-plan__media { grid-column: 1; grid-row: 1 }
+  #plan-completo .bn-plan__media img { width: 100%; height: auto; max-height: 112px; max-width: 180px; aspect-ratio: 4/3; object-fit: contain; margin: auto }
+  #plan-completo .bn-plan__body { grid-column: 2; grid-row: 1 }
+  #plan-completo .bn-plan__pill { margin: 0 0 5px; padding: 3px 5px; font-size: 9px; letter-spacing: .06em }
+  #plan-completo h3 { font-size: clamp(22px,6vw,30px); line-height: 1.02 }
+  #plan-completo .bn-plan__desc { margin: 5px 0 0; font-size: 11.5px; line-height: 1.35 }
+  #plan-completo .bn-includes { padding-top: 7px }
+  #plan-completo .bn-includes__title { margin: 0 0 3px; font-size: 11px; letter-spacing: .08em }
+  #plan-completo .bn-includes__list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px 9px }
+  #plan-completo .bn-includes__list li { padding: 4px 0 4px 10px; font-size: 11px; line-height: 1.3 }
+  #plan-completo .bn-includes__list li::before { top: 9px; width: 4px; height: 4px }
+  #plan-completo .bn-includes__list b { font-size: 11.5px; line-height: 1.25; margin-bottom: 2px }
+  #plan-completo .bn-purchase { padding-top: 8px }
+  #plan-completo .bn-preco { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5px; align-items: center }
+  #plan-completo .bn-preco__antes { margin: 0; text-align: right; font-size: 14px }
+  #plan-completo .bn-preco__por { margin: 0; text-align: left; font-size: 14px }
+  #plan-completo .bn-preco__valor, #plan-completo .bn-preco__pay { grid-column: 1 / -1 }
+  #plan-completo .bn-preco__numero { font-size: clamp(48px,15vw,64px) }
+  #plan-completo .bn-preco__moeda { font-size: 19px; padding-bottom: 6px }
+  #plan-completo .bn-preco__pay { margin-top: 4px; font-size: 12px }
+  #plan-completo .bn-purchase .cta { margin: 9px auto 2px; padding: 13px 6px; min-height: 48px; font-size: 13px }
+}
+</style>
 </head>
 <body>
 <div class="franja" role="note" aria-label="¡OFERTA ESPECIAL SOLO POR HOY!"><div class="franja__cinta" aria-hidden="true"><span><b>◆</b> ¡OFERTA ESPECIAL SOLO POR HOY!</span><span><b>◆</b> ¡OFERTA ESPECIAL SOLO POR HOY!</span><span><b>◆</b> ¡OFERTA ESPECIAL SOLO POR HOY!</span><span><b>◆</b> ¡OFERTA ESPECIAL SOLO POR HOY!</span><span><b>◆</b> ¡OFERTA ESPECIAL SOLO POR HOY!</span><span><b>◆</b> ¡OFERTA ESPECIAL SOLO POR HOY!</span></div></div>
@@ -944,45 +971,18 @@ html{scrollbar-gutter:stable}
       var precio = document.getElementById('oferta');
       var cierre = document.getElementById('cierre');
       if (!barra || !precio) return;
-      // Móvil: bajar suavemente hasta el final de la tarjeta, dejando visibles los bonos, el precio y el botón de compra.
+      // Móvil: un solo desplazamiento nativo, sin correcciones posteriores ni foco en la barra fija.
       var enlaceFijo = barra.querySelector('a');
       var tarjeta = document.getElementById('plan-completo');
-      var animacionPlan = 0;
-      function cancelarDesplazamientoPlan() {
-        if (animacionPlan) cancelAnimationFrame(animacionPlan);
-        animacionPlan = 0;
-      }
-      if (enlaceFijo && tarjeta) {
-        ['touchstart', 'wheel', 'keydown'].forEach(function (tipo) {
-          window.addEventListener(tipo, cancelarDesplazamientoPlan, { passive: true });
-        });
-        enlaceFijo.addEventListener('click', function (e) {
-          if (!window.matchMedia('(max-width: 899px)').matches || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-          e.preventDefault();
-          cancelarDesplazamientoPlan();
-          var origen = window.scrollY;
-          var inicio = null;
-          var duracion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 950;
-          function destino() {
-            var vista = window.visualViewport;
-            var fondo = vista ? vista.offsetTop + vista.height : window.innerHeight;
-            return Math.max(0, window.scrollY + tarjeta.getBoundingClientRect().bottom - fondo);
-          }
-          function bajar(tiempo) {
-            if (inicio === null) inicio = tiempo;
-            var p = duracion ? Math.min(1, (tiempo - inicio) / duracion) : 1;
-            var suave = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-            window.scrollTo({ top: origen + (destino() - origen) * suave, behavior: 'instant' });
-            if (p < 1) animacionPlan = requestAnimationFrame(bajar);
-            else animacionPlan = requestAnimationFrame(function () {
-              animacionPlan = 0;
-              var final = destino();
-              if (Math.abs(window.scrollY - final) > 2) window.scrollTo({ top: final, behavior: 'instant' });
-            });
-          }
-          animacionPlan = requestAnimationFrame(bajar);
-        });
-      }
+      if (enlaceFijo && tarjeta) enlaceFijo.addEventListener('click', function (e) {
+        if (!window.matchMedia('(max-width: 899px)').matches || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        enlaceFijo.blur();
+        var vista = window.visualViewport;
+        var alto = vista ? vista.height : window.innerHeight;
+        var cabe = tarjeta.getBoundingClientRect().height <= alto - 55;
+        tarjeta.scrollIntoView({ block: cabe ? 'start' : 'end', inline: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      });
       var pedido = false;
       function tapa(el) { if (!el) return false; var r = el.getBoundingClientRect(); return r.top < innerHeight * 0.92 && r.bottom > 0; }
       function evaluar() {
